@@ -17,6 +17,9 @@ public sealed class CookieProvider
         {
             using var playwright = await Playwright.CreateAsync();
             await using var browser = await LaunchFirefoxAsync(playwright);
+
+            // Closing the browser makes any in-flight Playwright call throw, which is how cancellation reaches it.
+            using var cancelRegistration = cancellationToken.Register(() => _ = browser.CloseAsync());
             await using var context = await browser.NewContextAsync(new BrowserNewContextOptions { Locale = "en-US" });
             var page = await context.NewPageAsync();
 
@@ -27,7 +30,7 @@ public sealed class CookieProvider
             });
 
             await DismissConsentAsync(page);
-            await SettleAsync(page);
+            await SettleAsync(page, cancellationToken);
 
             var userAgent = await page.EvaluateAsync<string>("navigator.userAgent");
             var cookies = (await context.CookiesAsync())
@@ -43,6 +46,10 @@ public sealed class CookieProvider
             }
 
             return new CookieSet(cookies, userAgent);
+        }
+        catch (Exception) when (cancellationToken.IsCancellationRequested)
+        {
+            throw new OperationCanceledException(cancellationToken);
         }
         catch (TimeoutException ex)
         {
@@ -92,7 +99,7 @@ public sealed class CookieProvider
         }
     }
 
-    private static async Task SettleAsync(IPage page)
+    private static async Task SettleAsync(IPage page, CancellationToken cancellationToken)
     {
         try
         {
@@ -102,7 +109,7 @@ public sealed class CookieProvider
         {
         }
 
-        await Task.Delay(2_000);
+        await Task.Delay(2_000, cancellationToken);
     }
 
     private static string FirstLine(string message) =>

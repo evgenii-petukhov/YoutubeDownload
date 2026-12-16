@@ -93,13 +93,13 @@ description: "Task list for YouTube Download with Browser Cookies"
 
 ### Tests for User Story 3
 
-- [ ] T024 [P] [US3] Unit tests that `NetscapeCookieFile` deletes its file on dispose, including after an exception, in `YoutubeDownload.Tests/NetscapeCookieFileTests.cs`
+- [x] T024 [P] [US3] Unit tests that `NetscapeCookieFile` deletes its file on dispose, including after an exception, in `YoutubeDownload.Tests/NetscapeCookieFileTests.cs`
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] Make `NetscapeCookieFile` disposable and delete the file and its temp directory on dispose, in `YoutubeDownload/Cookies/NetscapeCookieFile.cs`
-- [ ] T026 [US3] In `YoutubeDownload/Program.cs`, wrap the pipeline in `try/finally` and handle SIGINT and SIGTERM via `PosixSignalRegistration` (with `Console.CancelKeyPress` as the Windows fallback) so the cookie file is deleted on success, failure, Ctrl+C and `kill`, and stop the yt-dlp child process on cancel
-- [ ] T027 [US3] Audit `YoutubeDownload/` so no log or console output includes cookie values or `CookieSet` contents (override `ToString` on cookie types to redact)
+- [x] T025 [US3] Make `NetscapeCookieFile` disposable and delete the file and its temp directory on dispose, in `YoutubeDownload/Cookies/NetscapeCookieFile.cs`
+- [x] T026 [US3] In `YoutubeDownload/Program.cs`, wrap the pipeline in `try/finally` and handle SIGINT and SIGTERM via `PosixSignalRegistration` (with `Console.CancelKeyPress` as the Windows fallback) so the cookie file is deleted on success, failure, Ctrl+C and `kill`, and stop the yt-dlp child process on cancel
+- [x] T027 [US3] Audit `YoutubeDownload/` so no log or console output includes cookie values or `CookieSet` contents (override `ToString` on cookie types to redact)
 - [ ] T028 [US3] Run quickstart scenarios 7 and 8 and confirm no cookie files remain
 
 **Checkpoint**: All three user stories work independently.

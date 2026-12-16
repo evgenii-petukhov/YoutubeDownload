@@ -77,4 +77,46 @@ public class NetscapeCookieFileTests
         File.Exists(path).Should().BeFalse();
         Directory.Exists(Path.GetDirectoryName(path)).Should().BeFalse();
     }
+
+    [Test]
+    public void Dispose_AfterExceptionInUsingBlock_StillDeletesFile()
+    {
+        string? path = null;
+
+        var act = () =>
+        {
+            using var file = NetscapeCookieFile.Create(Set(
+                new BrowserCookie(".youtube.com", "/", "a", "v", Secure: false, HttpOnly: false, Expires: 0)));
+            path = file.Path;
+            throw new InvalidOperationException("boom");
+        };
+
+        act.Should().Throw<InvalidOperationException>();
+        path.Should().NotBeNull();
+        File.Exists(path).Should().BeFalse();
+        Directory.Exists(Path.GetDirectoryName(path)).Should().BeFalse();
+    }
+
+    [Test]
+    public void Dispose_CalledTwice_DoesNotThrow()
+    {
+        var file = NetscapeCookieFile.Create(Set());
+
+        file.Dispose();
+        var act = file.Dispose;
+
+        act.Should().NotThrow();
+    }
+
+    [Test]
+    [Platform(Exclude = "Win")]
+    [System.Runtime.Versioning.UnsupportedOSPlatform("windows")]
+    public void Create_OnUnix_RestrictsFileAndDirectoryToOwner()
+    {
+        using var file = NetscapeCookieFile.Create(Set());
+
+        File.GetUnixFileMode(file.Path).Should().Be(UnixFileMode.UserRead | UnixFileMode.UserWrite);
+        File.GetUnixFileMode(Path.GetDirectoryName(file.Path)!).Should()
+            .Be(UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+    }
 }
