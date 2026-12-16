@@ -44,18 +44,18 @@ description: "Task list for YouTube Download with Browser Cookies"
 
 ### Tests for User Story 1
 
-- [ ] T007 [P] [US1] Unit tests for Netscape cookie serialisation (header line, tab-separated fields, session expiry `0`, `#HttpOnly_` prefix, secure flag) in `YoutubeDownload.Tests/NetscapeCookieFileTests.cs`
-- [ ] T008 [P] [US1] Unit tests for `VideoUrlValidator` accepting `watch?v=`, `youtu.be/<id>`, `/shorts/<id>` and `m.youtube.com` forms, per `data-model.md` `VideoUrl.Value`, in `YoutubeDownload.Tests/VideoUrlValidatorTests.cs`
-- [ ] T009 [P] [US1] Unit tests for `YtDlpRunner` using a Moq `IProcessLauncher`: builds the expected arguments (cookie file, user agent, `--no-playlist`, URL as a single argument), returns the last printed path as the saved file, and throws on a non-zero exit, in `YoutubeDownload.Tests/YtDlpRunnerTests.cs`
+- [x] T007 [P] [US1] Unit tests for Netscape cookie serialisation (header line, tab-separated fields, session expiry `0`, `#HttpOnly_` prefix, secure flag) in `YoutubeDownload.Tests/NetscapeCookieFileTests.cs`
+- [x] T008 [P] [US1] Unit tests for `VideoUrlValidator` accepting `watch?v=`, `youtu.be/<id>`, `/shorts/<id>` and `m.youtube.com` forms, per `data-model.md` `VideoUrl.Value`, in `YoutubeDownload.Tests/VideoUrlValidatorTests.cs`
+- [x] T009 [P] [US1] Unit tests for `YtDlpRunner` using a Moq `IProcessLauncher`: builds the expected arguments (cookie file, user agent, `--no-playlist`, URL as a single argument), returns the last printed path as the saved file, and throws on a non-zero exit, in `YoutubeDownload.Tests/YtDlpRunnerTests.cs`
 
 ### Implementation for User Story 1
 
-- [ ] T010 [P] [US1] Implement `VideoUrlValidator` returning a normalised absolute URI, following `data-model.md` `VideoUrl.Raw` and `VideoUrl.Value` and research.md section 7, in `YoutubeDownload/Cli/VideoUrlValidator.cs`
-- [ ] T011 [P] [US1] Implement `NetscapeCookieFile` to write a `CookieSet` (`data-model.md` `CookieSet.Cookies`) to a uniquely named temp file with mode 0600 on Unix via `File.SetUnixFileMode` (and a 0700 directory), in `YoutubeDownload/Cookies/NetscapeCookieFile.cs`
-- [ ] T012 [US1] Implement `CookieProvider`: launch headless Firefox through Playwright, open the video URL, dismiss the consent page if shown, wait for the page to settle, read the context cookies and `navigator.userAgent` (`data-model.md` `CookieSet.UserAgent`), in `YoutubeDownload/Cookies/CookieProvider.cs`. Throw `DownloadException(Browser)` if Firefox is missing and include the `playwright install firefox` hint
-- [ ] T013 [P] [US1] Define `IProcessLauncher` (start a process with an argument list, stream stdout and stderr lines, return the exit code) in `YoutubeDownload/Download/IProcessLauncher.cs` and its `System.Diagnostics.Process` implementation in `YoutubeDownload/Download/ProcessLauncher.cs`
-- [ ] T014 [US1] Implement `YtDlpRunner` on top of `IProcessLauncher`: start `yt-dlp` with `ArgumentList` (`--cookies`, `--user-agent`, `--no-playlist`, `--no-simulate`, `--print after_move:filepath`, `--newline`, URL), forward progress output to the console, and capture the final path (`data-model.md` `DownloadResult.FilePath`), in `YoutubeDownload/Download/YtDlpRunner.cs`
-- [ ] T015 [US1] Wire the pipeline in `YoutubeDownload/Program.cs`: validate the argument, get cookies, write the cookie file, run yt-dlp, print `Saved: <path>`, return 0
+- [x] T010 [P] [US1] Implement `VideoUrlValidator` returning a normalised absolute URI, following `data-model.md` `VideoUrl.Raw` and `VideoUrl.Value` and research.md section 7, in `YoutubeDownload/Cli/VideoUrlValidator.cs`
+- [x] T011 [P] [US1] Implement `NetscapeCookieFile` to write a `CookieSet` (`data-model.md` `CookieSet.Cookies`) to a uniquely named temp file with mode 0600 on Unix via `File.SetUnixFileMode` (and a 0700 directory), in `YoutubeDownload/Cookies/NetscapeCookieFile.cs`
+- [x] T012 [US1] Implement `CookieProvider`: launch headless Firefox through Playwright, open the video URL, dismiss the consent page if shown, wait for the page to settle, read the context cookies and `navigator.userAgent` (`data-model.md` `CookieSet.UserAgent`), in `YoutubeDownload/Cookies/CookieProvider.cs`. Throw `DownloadException(Browser)` if Firefox is missing and include the `playwright install firefox` hint
+- [x] T013 [P] [US1] Define `IProcessLauncher` (start a process with an argument list, stream stdout and stderr lines, return the exit code) in `YoutubeDownload/Download/IProcessLauncher.cs` and its `System.Diagnostics.Process` implementation in `YoutubeDownload/Download/ProcessLauncher.cs`
+- [x] T014 [US1] Implement `YtDlpRunner` on top of `IProcessLauncher`: start `yt-dlp` with `ArgumentList` (`--cookies`, `--user-agent`, `--no-playlist`, `--no-simulate`, `--print after_move:filepath`, `--newline`, URL), forward progress output to the console, and capture the final path (`data-model.md` `DownloadResult.FilePath`), in `YoutubeDownload/Download/YtDlpRunner.cs`
+- [x] T015 [US1] Wire the pipeline in `YoutubeDownload/Program.cs`: validate the argument, get cookies, write the cookie file, run yt-dlp, print `Saved: <path>`, return 0
 - [ ] T016 [US1] Run quickstart scenarios 1 and 2 (including the "things to check" list: progress output, consent page, cookie time under 30 s) and fix any issues found
 
 **Checkpoint**: The core download works end to end. This is the MVP.

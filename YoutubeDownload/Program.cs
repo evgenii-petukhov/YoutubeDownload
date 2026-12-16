@@ -1,3 +1,6 @@
+using YoutubeDownload.Cli;
+using YoutubeDownload.Cookies;
+using YoutubeDownload.Download;
 using YoutubeDownload.Results;
 
 try
@@ -15,8 +18,21 @@ catch (Exception ex)
     return (int)FailureKind.General;
 }
 
-// Pipeline entry point. The user story phases fill in the stages.
-static Task<int> RunAsync(string[] args)
+static async Task<int> RunAsync(string[] args)
 {
-    throw new DownloadException(FailureKind.General, "Not implemented yet.");
+    if (args.Length != 1 || !VideoUrlValidator.TryParse(args[0], out var url))
+    {
+        throw new DownloadException(FailureKind.InvalidInput, "Usage: YoutubeDownload <youtube-video-url>");
+    }
+
+    var cancellationToken = CancellationToken.None;
+
+    var cookies = await new CookieProvider().GetCookiesAsync(url, cancellationToken);
+    using var cookieFile = NetscapeCookieFile.Create(cookies);
+
+    var runner = new YtDlpRunner(new ProcessLauncher());
+    var savedPath = await runner.DownloadAsync(url, cookieFile.Path, cookies.UserAgent, Console.Error.WriteLine, cancellationToken);
+
+    Console.WriteLine($"Saved: {savedPath}");
+    return 0;
 }
