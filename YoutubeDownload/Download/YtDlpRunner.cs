@@ -7,6 +7,35 @@ public sealed class YtDlpRunner(IProcessLauncher launcher)
 {
     public const string Executable = "yt-dlp";
 
+    private const int MaxStoredLines = 200;
+
+    private static string Describe(FailureKind kind) => kind switch
+    {
+        FailureKind.BotDetected => "YouTube still treats the download as a bot even with browser cookies",
+        FailureKind.VideoUnavailable => "The video is unavailable (private, removed, age- or region-restricted)",
+        FailureKind.Network => "A network error interrupted the download",
+        _ => "The download failed",
+    };
+
+    /// <summary>Checks that yt-dlp can be started, so the caller can fail before doing any browser work.</summary>
+    public async Task EnsureAvailableAsync(CancellationToken cancellationToken)
+    {
+        int exitCode;
+        try
+        {
+            exitCode = await launcher.RunAsync(Executable, ["--version"], _ => { }, _ => { }, cancellationToken);
+        }
+        catch (Win32Exception ex)
+        {
+            throw new DownloadException(FailureKind.DownloaderMissing, $"Could not start '{Executable}'. Is it installed and on PATH?", ex);
+        }
+
+        if (exitCode != 0)
+        {
+            throw new DownloadException(FailureKind.DownloaderMissing, $"'{Executable} --version' failed with exit code {exitCode}. Is the installation broken?");
+        }
+    }
+
     public static IReadOnlyList<string> BuildArguments(Uri url, string cookieFilePath, string userAgent) =>
     [
         "--cookies", cookieFilePath,
@@ -29,7 +58,7 @@ public sealed class YtDlpRunner(IProcessLauncher launcher)
         CancellationToken cancellationToken)
     {
         string? savedPath = null;
-        var recentErrors = new Queue<string>();
+        var recentLines = new Queue<string>();
 
         void OnOutput(string line)
         {
@@ -42,10 +71,10 @@ public sealed class YtDlpRunner(IProcessLauncher launcher)
         void OnError(string line)
         {
             onProgress(line);
-            recentErrors.Enqueue(line);
-            if (recentErrors.Count > 5)
+            recentLines.Enqueue(line);
+            if (recentLines.Count > MaxStoredLines)
             {
-                recentErrors.Dequeue();
+                recentLines.Dequeue();
             }
         }
 
@@ -66,9 +95,14 @@ public sealed class YtDlpRunner(IProcessLauncher launcher)
 
         if (exitCode != 0)
         {
-            throw new DownloadException(
-                FailureKind.General,
-                $"{Executable} exited with code {exitCode}. {string.Join(" ", recentErrors)}".Trim());
+            var kind = YtDlpErrorClassifier.Classify(recentLines);
+            var detail = string.Join(" ", recentLines.Where(l => l.StartsWith("ERROR", StringComparison.Ordinal)).TakeLast(3));
+            if (detail.Length == 0)
+            {
+                detail = string.Join(" ", recentLines.TakeLast(3));
+            }
+
+            throw new DownloadException(kind, $"{Describe(kind)} ({Executable} exit code {exitCode}). {detail}".Trim());
         }
 
         return savedPath

@@ -107,4 +107,51 @@ public class YtDlpRunnerTests
 
         (await act.Should().ThrowAsync<DownloadException>()).Which.Kind.Should().Be(FailureKind.DownloaderMissing);
     }
+
+    [TestCase("ERROR: [youtube] abc: Sign in to confirm you're not a bot", FailureKind.BotDetected)]
+    [TestCase("ERROR: [youtube] abc: Video unavailable", FailureKind.VideoUnavailable)]
+    [TestCase("ERROR: Unable to download webpage: Temporary failure in name resolution", FailureKind.Network)]
+    [TestCase("ERROR: unexpected", FailureKind.General)]
+    public async Task DownloadAsync_NonZeroExit_UsesClassifiedKind(string errorLine, FailureKind expected)
+    {
+        var launcher = Launcher(1, [], ["[download] 10%", errorLine]);
+
+        var act = () => new YtDlpRunner(launcher.Object).DownloadAsync(Url, "c", "UA", _ => { }, CancellationToken.None);
+
+        var ex = (await act.Should().ThrowAsync<DownloadException>()).Which;
+        ex.Kind.Should().Be(expected);
+        ex.Message.Should().Contain(errorLine);
+    }
+
+    [Test]
+    public async Task EnsureAvailableAsync_Succeeds_WhenVersionCommandExitsZero()
+    {
+        var launcher = Launcher(0, [], []);
+
+        await new YtDlpRunner(launcher.Object).EnsureAvailableAsync(CancellationToken.None);
+
+        launcher.Verify(l => l.RunAsync("yt-dlp", It.Is<IReadOnlyList<string>>(a => a.SequenceEqual(new[] { "--version" })), It.IsAny<Action<string>>(), It.IsAny<Action<string>>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Test]
+    public async Task EnsureAvailableAsync_ExecutableMissing_ThrowsDownloaderMissing()
+    {
+        var launcher = new Mock<IProcessLauncher>();
+        launcher.Setup(l => l.RunAsync(It.IsAny<string>(), It.IsAny<IReadOnlyList<string>>(), It.IsAny<Action<string>>(), It.IsAny<Action<string>>(), It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new System.ComponentModel.Win32Exception("not found"));
+
+        var act = () => new YtDlpRunner(launcher.Object).EnsureAvailableAsync(CancellationToken.None);
+
+        (await act.Should().ThrowAsync<DownloadException>()).Which.Kind.Should().Be(FailureKind.DownloaderMissing);
+    }
+
+    [Test]
+    public async Task EnsureAvailableAsync_NonZeroExit_ThrowsDownloaderMissing()
+    {
+        var launcher = Launcher(2, [], []);
+
+        var act = () => new YtDlpRunner(launcher.Object).EnsureAvailableAsync(CancellationToken.None);
+
+        (await act.Should().ThrowAsync<DownloadException>()).Which.Kind.Should().Be(FailureKind.DownloaderMissing);
+    }
 }

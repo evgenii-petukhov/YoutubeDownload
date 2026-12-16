@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using YoutubeDownload.Results;
 
 namespace YoutubeDownload.Cli;
 
@@ -8,6 +9,32 @@ public static partial class VideoUrlValidator
 
     [GeneratedRegex("^[A-Za-z0-9_-]{11}$")]
     private static partial Regex VideoIdPattern();
+
+    public const string Usage = "Usage: YoutubeDownload <youtube-video-url>";
+
+    /// <summary>Validates the command line arguments and returns the normalised video URL.</summary>
+    /// <exception cref="DownloadException">With <see cref="FailureKind.InvalidInput"/> when the arguments are missing or invalid.</exception>
+    public static Uri Validate(string[] args)
+    {
+        if (args.Length == 0)
+        {
+            throw new DownloadException(FailureKind.InvalidInput, $"No video URL given. {Usage}");
+        }
+
+        if (args.Length > 1)
+        {
+            throw new DownloadException(FailureKind.InvalidInput, $"Expected exactly one argument but got {args.Length}. {Usage}");
+        }
+
+        if (!TryParse(args[0], out var url))
+        {
+            throw new DownloadException(
+                FailureKind.InvalidInput,
+                $"'{args[0]}' is not a supported YouTube video URL (https watch, youtu.be or shorts links only; playlists and channels are not supported). {Usage}");
+        }
+
+        return url;
+    }
 
     /// <summary>
     /// Accepts single-video YouTube URLs over https and normalises them to

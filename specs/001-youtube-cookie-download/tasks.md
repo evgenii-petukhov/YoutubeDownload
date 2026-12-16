@@ -70,15 +70,15 @@ description: "Task list for YouTube Download with Browser Cookies"
 
 ### Tests for User Story 2
 
-- [ ] T017 [P] [US2] Unit tests for `YtDlpErrorClassifier` covering bot detection, unavailable video, private video, network failure and the general fallback in `YoutubeDownload.Tests/YtDlpErrorClassifierTests.cs`
-- [ ] T018 [P] [US2] Extend `YoutubeDownload.Tests/VideoUrlValidatorTests.cs` with rejection cases: no argument, two arguments, non-YouTube host, `http`, playlist-only URL, malformed text
+- [x] T017 [P] [US2] Unit tests for `YtDlpErrorClassifier` covering bot detection, unavailable video, private video, network failure and the general fallback in `YoutubeDownload.Tests/YtDlpErrorClassifierTests.cs`
+- [x] T018 [P] [US2] Extend `YoutubeDownload.Tests/VideoUrlValidatorTests.cs` with rejection cases: no argument, two arguments, non-YouTube host, `http`, playlist-only URL, malformed text
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Implement `YtDlpErrorClassifier` mapping yt-dlp exit code and stderr text to `FailureKind` (research.md section 6) in `YoutubeDownload/Download/YtDlpErrorClassifier.cs`
-- [ ] T020 [US2] Make `VideoUrlValidator` throw `DownloadException(InvalidInput)` with a usage message for missing or invalid input, and make `Program.cs` run validation before any other work
-- [ ] T021 [US2] Add a `yt-dlp --version` check in `YoutubeDownload/Download/YtDlpRunner.cs` that throws `DownloadException(DownloaderMissing)`, and call it before launching the browser
-- [ ] T022 [US2] Use `YtDlpErrorClassifier` in `YoutubeDownload/Download/YtDlpRunner.cs` to throw the matching `DownloadException` on a non-zero exit, and add timeouts or network errors in `YoutubeDownload/Cookies/CookieProvider.cs` as `Network` or `Browser`
+- [x] T019 [P] [US2] Implement `YtDlpErrorClassifier` mapping yt-dlp exit code and stderr text to `FailureKind` (research.md section 6) in `YoutubeDownload/Download/YtDlpErrorClassifier.cs`
+- [x] T020 [US2] Make `VideoUrlValidator` throw `DownloadException(InvalidInput)` with a usage message for missing or invalid input, and make `Program.cs` run validation before any other work
+- [x] T021 [US2] Add a `yt-dlp --version` check in `YoutubeDownload/Download/YtDlpRunner.cs` that throws `DownloadException(DownloaderMissing)`, and call it before launching the browser
+- [x] T022 [US2] Use `YtDlpErrorClassifier` in `YoutubeDownload/Download/YtDlpRunner.cs` to throw the matching `DownloadException` on a non-zero exit, and add timeouts or network errors in `YoutubeDownload/Cookies/CookieProvider.cs` as `Network` or `Browser`
 - [ ] T023 [US2] Run quickstart scenarios 3 to 6 and confirm messages and exit codes match `contracts/cli.md`
 
 **Checkpoint**: Failures are detectable and diagnosable by scripts and operators.

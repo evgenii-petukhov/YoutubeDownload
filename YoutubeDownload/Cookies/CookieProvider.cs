@@ -50,9 +50,18 @@ public sealed class CookieProvider
         }
         catch (PlaywrightException ex)
         {
-            throw new DownloadException(FailureKind.Browser, $"Browser session failed: {FirstLine(ex.Message)}", ex);
+            var kind = IsNetworkError(ex.Message) ? FailureKind.Network : FailureKind.Browser;
+            throw new DownloadException(kind, $"Browser session failed: {FirstLine(ex.Message)}", ex);
         }
     }
+
+    /// <summary>True when a Playwright error message describes a network failure rather than a browser problem.</summary>
+    public static bool IsNetworkError(string message) =>
+        message.Contains("net::ERR_", StringComparison.Ordinal)
+        || message.Contains("NS_ERROR_UNKNOWN_HOST", StringComparison.Ordinal)
+        || message.Contains("NS_ERROR_NET_", StringComparison.Ordinal)
+        || message.Contains("NS_ERROR_CONNECTION_REFUSED", StringComparison.Ordinal)
+        || message.Contains("NS_ERROR_OFFLINE", StringComparison.Ordinal);
 
     private static async Task<IBrowser> LaunchFirefoxAsync(IPlaywright playwright)
     {
