@@ -28,9 +28,9 @@ description: "Task list for YouTube Download with Browser Cookies"
 
 ## Phase 2: Foundational (blocks all user stories)
 
-- [ ] T004 [P] Define `FailureKind` (General, InvalidInput, Browser, DownloaderMissing, VideoUnavailable, BotDetected, Network) with the exit-code mapping from `specs/001-youtube-cookie-download/contracts/cli.md` in `YoutubeDownload/Results/FailureKind.cs`
-- [ ] T005 [P] Create `DownloadException` carrying a `FailureKind` and message in `YoutubeDownload/Results/DownloadException.cs`
-- [ ] T006 Rewrite `YoutubeDownload/Program.cs` as the entry point skeleton: run the pipeline, catch `DownloadException`, print `Error (<kind>): <message>` to stderr, return the mapped exit code (stages are filled in by the user story phases)
+- [x] T004 [P] Define `FailureKind` (General, InvalidInput, Browser, DownloaderMissing, VideoUnavailable, BotDetected, Network) with the exit-code mapping from `specs/001-youtube-cookie-download/contracts/cli.md` in `YoutubeDownload/Results/FailureKind.cs`
+- [x] T005 [P] Create `DownloadException` carrying a `FailureKind` and message in `YoutubeDownload/Results/DownloadException.cs`
+- [x] T006 Rewrite `YoutubeDownload/Program.cs` as the entry point skeleton: run the pipeline, catch `DownloadException`, print `Error (<kind>): <message>` to stderr, return the mapped exit code (stages are filled in by the user story phases)
 
 **Checkpoint**: Shared types and exit-code handling exist.
 
