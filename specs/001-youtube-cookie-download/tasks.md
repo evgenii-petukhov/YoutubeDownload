@@ -20,9 +20,9 @@ description: "Task list for YouTube Download with Browser Cookies"
 
 ## Phase 1: Setup
 
-- [ ] T001 Add the `Microsoft.Playwright` package to `YoutubeDownload/YoutubeDownload.csproj`
-- [ ] T002 Create the NUnit test project `YoutubeDownload.Tests/YoutubeDownload.Tests.csproj` (net10.0, references `YoutubeDownload`) with packages `NUnit`, `NUnit3TestAdapter`, `Microsoft.NET.Test.Sdk`, `Moq` and `FluentAssertions` pinned to `[7.0.0,8.0)`, and add it to `YoutubeDownload.sln`
-- [ ] T003 [P] Create the folders `YoutubeDownload/Cli/`, `YoutubeDownload/Cookies/`, `YoutubeDownload/Download/`, `YoutubeDownload/Results/`
+- [x] T001 Add the `Microsoft.Playwright` package to `YoutubeDownload/YoutubeDownload.csproj`
+- [x] T002 Create the NUnit test project `YoutubeDownload.Tests/YoutubeDownload.Tests.csproj` (net10.0, references `YoutubeDownload`) with packages `NUnit`, `NUnit3TestAdapter`, `Microsoft.NET.Test.Sdk`, `Moq` and `FluentAssertions` pinned to `[7.0.0,8.0)`, and add it to `YoutubeDownload.sln`
+- [x] T003 [P] Create the folders `YoutubeDownload/Cli/`, `YoutubeDownload/Cookies/`, `YoutubeDownload/Download/`, `YoutubeDownload/Results/`
 
 ---
 
