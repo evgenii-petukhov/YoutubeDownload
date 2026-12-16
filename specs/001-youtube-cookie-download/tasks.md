@@ -108,7 +108,7 @@ description: "Task list for YouTube Download with Browser Cookies"
 
 ## Phase 6: Polish & Cross-Cutting
 
-- [ ] T029 [P] Update `CLAUDE.md` with the real build, test and single-test commands, the Playwright Firefox install step, and the architecture summary
+- [x] T029 [P] Update `CLAUDE.md` with the real build, test and single-test commands, the Playwright Firefox install step, and the architecture summary
 - [ ] T030 Run `dotnet build` and `dotnet test` from the repo root and the full quickstart.md checklist
 - [ ] T031 [P] Verify the Ubuntu setup section of `specs/001-youtube-cookie-download/quickstart.md` on a clean Ubuntu host (ffmpeg, standalone `yt-dlp`, Playwright Firefox with `--with-deps`, headless launch with no display) and correct it
 

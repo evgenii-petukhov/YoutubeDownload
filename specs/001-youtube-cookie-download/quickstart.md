@@ -15,7 +15,13 @@ sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o
 yt-dlp --version
 ```
 
-Install Playwright's Firefox and its system libraries with `--with-deps` (needs root), using the install step described in [research.md](research.md) sections 1 and 10. Then confirm a headless launch works with no display attached. Keep `yt-dlp` updated with `yt-dlp -U`.
+Install Playwright's Firefox and its system libraries with `--with-deps` (needs root). The generated `playwright.ps1` only loads `Microsoft.Playwright.dll` and calls `Microsoft.Playwright.Program.Main`, so it needs PowerShell (`pwsh`) on the host:
+
+```text
+sudo pwsh <app-dir>/playwright.ps1 install --with-deps firefox
+```
+
+If `pwsh` is not installed, install it first (for example `sudo snap install powershell --classic`), or call `Microsoft.Playwright.Program.Main(["install", "--with-deps", "firefox"])` from any one-off .NET program that references the same package version. The browser is stored per user (`~/.cache/ms-playwright`), so install it as, or share it with, the user that runs the app. These Ubuntu steps have not been tested on a real host yet (task T031). Then confirm a headless launch works with no display attached. Keep `yt-dlp` updated with `yt-dlp -U`.
 
 ## Build and unit tests
 
