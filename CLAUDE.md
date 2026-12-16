@@ -21,3 +21,7 @@ dotnet run --project YoutubeDownload
 ```
 
 No test project exists yet. Once one is added, run a single test with `dotnet test --filter "FullyQualifiedName~TestName"`.
+
+## Spec-driven workflow
+
+This repo uses GitHub Spec Kit (`.specify/`, skills in `.claude/skills/`). Always generate `spec.md`, `plan.md`, and `tasks.md` in one go: when a feature is specified, continue straight through `/speckit-plan` and `/speckit-tasks` without stopping between steps.
