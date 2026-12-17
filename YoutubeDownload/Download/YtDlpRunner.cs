@@ -41,6 +41,7 @@ public sealed class YtDlpRunner(IProcessLauncher launcher)
         "--cookies", cookieFilePath,
         "--user-agent", userAgent,
         "--no-playlist",
+        "--format-sort", "res:720",
         "--no-simulate",
         "--print", "after_move:filepath",
         "--progress",

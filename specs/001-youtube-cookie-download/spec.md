@@ -82,6 +82,7 @@ Cookies obtained from the browser session are sensitive. After each run, whether
 - **FR-009**: The app MUST delete any cookie data it wrote to disk when it finishes, whether it succeeds, fails, or is interrupted.
 - **FR-010**: The app MUST NOT print cookie values to the console or logs.
 - **FR-011**: The app MUST run without any interactive prompts or visible browser window so it works unattended on the production environment.
+- **FR-012**: The app MUST download the best available quality up to 720p. If a video offers nothing at or below 720p, it MUST fall back to the lowest quality available rather than fail.
 
 ### Key Entities
 
@@ -107,6 +108,6 @@ Cookies obtained from the browser session are sensitive. After each run, whether
 - The cookies come from an anonymous browser session. Signing in to a YouTube account is out of scope.
 - The downloader executable is already installed on the host and reachable on the path. Installing or updating it is out of scope.
 - The browser used for cookie retrieval is headless Firefox (operator preference), provisioned on the host as part of deployment. The app reports a clear error if it is missing.
-- The video is saved in the current working directory under the downloader's default naming. Configurable output locations and formats are out of scope for this version.
+- The video is saved in the current working directory under the downloader's default naming. Configurable output locations, formats and quality limits are out of scope for this version; the 720p cap is fixed.
 - Downloads are one at a time, with one URL per run.
 - YouTube may change its anti-bot behaviour at any time, so success is best-effort rather than guaranteed.

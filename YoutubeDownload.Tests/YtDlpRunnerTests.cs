@@ -46,6 +46,7 @@ public class YtDlpRunnerTests
         args.Should().ContainInOrder("--cookies", "/tmp/c.txt");
         args.Should().ContainInOrder("--user-agent", "UA/1.0");
         args.Should().Contain("--no-playlist");
+        args.Should().ContainInOrder("--format-sort", "res:720");
         args.Should().Contain("--no-simulate");
         args.Should().ContainInOrder("--print", "after_move:filepath");
         args.Last().Should().Be(Url.AbsoluteUri);

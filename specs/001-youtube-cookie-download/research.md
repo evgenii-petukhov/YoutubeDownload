@@ -31,8 +31,8 @@ All Technical Context items were resolvable without open clarifications. Items m
 
 ## 5. Running yt-dlp
 
-- **Decision**: Start `yt-dlp` with `Process` and `ArgumentList`, not a shell string, so the URL cannot inject arguments. Arguments: `--cookies <file> --user-agent <ua> --no-playlist --no-simulate --print after_move:filepath --newline <url>`. Forward stderr to the console as it arrives and capture the printed final path from stdout.
-- **Rationale**: `--no-playlist` enforces the single-video scope. `--print after_move:filepath` is the documented way to learn the final saved path.
+- **Decision**: Start `yt-dlp` with `Process` and `ArgumentList`, not a shell string, so the URL cannot inject arguments. Arguments: `--cookies <file> --user-agent <ua> --no-playlist --format-sort res:720 --no-simulate --print after_move:filepath --newline <url>`. Forward stderr to the console as it arrives and capture the printed final path from stdout.
+- **Rationale**: `--no-playlist` enforces the single-video scope. `--format-sort res:720` caps quality at 720p: yt-dlp prefers the best format at or below 720p and, unlike a hard `height<=720` filter, still downloads the lowest available format when a video has nothing that small. `--print after_move:filepath` is the documented way to learn the final saved path.
 - **Verify**: That progress output still appears with `--print`. If it does not, add `--progress`.
 - **Missing executable**: Detect "file not found" at process start and report the downloader-missing failure kind before any browser work, by checking with `yt-dlp --version` first.
 
