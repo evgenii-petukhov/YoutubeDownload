@@ -80,7 +80,8 @@ public sealed class CookieProvider
         {
             throw new DownloadException(
                 FailureKind.Browser,
-                "Could not launch headless Firefox. Install it with: playwright install --with-deps firefox",
+                $"Could not launch headless Firefox: {FirstLine(ex.Message)} "
+                + "If it is not installed, run 'pwsh playwright.ps1 install --with-deps firefox' from the app folder (as root on Linux).",
                 ex);
         }
     }
